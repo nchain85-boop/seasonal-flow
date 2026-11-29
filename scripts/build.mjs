@@ -543,7 +543,7 @@ writeFileSync(join(OUT, 'index.html'), `<!doctype html><html lang="en"><head><me
 
 writeFileSync(join(OUT, '404.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found · Seasonal Flow</title>
 <style>body{font-family:system-ui,sans-serif;background:#f3f2ee;color:#22302a;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:inherit}</style></head>
-<body><div><p lang="zh-Hans">找不到这个页面。</p><p>This page couldn’t be found.</p><p><a href="/">节气生活 · Seasonal Flow</a></p></div></body></html>`);
+<body><div><p lang="zh-Hans">找不到这个页面。</p><p>This page couldn’t be found.</p><p><a id="home" href="/">节气生活 · Seasonal Flow</a></p></div><script>var s=location.pathname.split("/")[1];if(s&&location.hostname.endsWith("github.io"))document.getElementById("home").href="/"+s+"/"</script></body></html>`);
 
 mkdirSync(join(OUT, 'assets'), { recursive: true });
 for (const f of ['styles.css', 'app.js', 'astro.js']) copyFileSync(join(ROOT, 'src', f), join(OUT, 'assets', f));
